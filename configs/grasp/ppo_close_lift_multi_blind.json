@@ -1,0 +1,73 @@
+{
+  "output_dir": "outputs/grasp_ppo/multi_close_lift_blind",
+  "env": {
+    "object_name": "can",
+    "object_names": ["can", "milk", "bread", "lemon"],
+    "vision_backend": "sim_state",
+    "include_rgb": false,
+    "include_depth": false,
+    "include_oracle_obs": false,
+    "obs_height": 64,
+    "obs_width": 64,
+    "max_time": 1.2,
+    "reset_phase": "direct_close",
+    "warmstart_max_time": 1.0,
+    "terminate_on_phase_regression": true,
+    "regression_grace_time": 0.15,
+    "runtime_verbose": false,
+    "randomize_object": true,
+    "object_xy_jitter": 0.08,
+    "object_yaw_jitter_deg": 180.0,
+    "base_xy_jitter": 0.02,
+    "reward_reach_weight": 0.05,
+    "reward_fingertip_reach_weight": 0.08,
+    "reward_palm_reach_weight": 0.10,
+    "reward_contact_weight": 0.15,
+    "reward_tip_contact_weight": 0.20,
+    "reward_palm_contact_weight": 0.25,
+    "reward_seated_weight": 0.75,
+    "reward_attached_weight": 2.5,
+    "reward_lift_weight": 5.0,
+    "reward_hold_weight": 5.0,
+    "reward_success_weight": 20.0,
+    "reward_time_penalty": 0.01,
+    "reward_regression_penalty": 2.0,
+    "reward_timeout_penalty": 1.0,
+    "physics_randomization": {
+      "enabled": true
+    },
+    "obs_noise": {
+      "enabled": false
+    }
+  },
+  "policy": {
+    "actor_obs_key": "state",
+    "critic_obs_key": "privileged_state",
+    "action_dim": 7,
+    "actor_hidden_dims": [128, 128],
+    "critic_hidden_dims": [128, 128],
+    "activation": "tanh",
+    "init_log_std": -1.0
+  },
+  "train": {
+    "seed": 0,
+    "device": "cpu",
+    "torch_threads": 1,
+    "total_updates": 20,
+    "rollout_steps": 96,
+    "lr": 0.0003,
+    "gamma": 0.995,
+    "gae_lambda": 0.95,
+    "clip_coef": 0.2,
+    "vf_coef": 0.5,
+    "ent_coef": 0.01,
+    "max_grad_norm": 1.0,
+    "update_epochs": 2,
+    "minibatch_size": 64,
+    "reward_scale": 1.0,
+    "normalize_adv": true,
+    "eval_every_updates": 5,
+    "eval_episodes": 2,
+    "save_every_updates": 5
+  }
+}

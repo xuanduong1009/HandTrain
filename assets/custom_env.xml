@@ -1,0 +1,231 @@
+<mujocoinclude>
+
+    <asset>
+        <texture name="texplane" type="2d" builtin="checker" rgb1=".25 .3 .35" rgb2=".15 .18 .22" width="512" height="512"/>
+        <material name="matplane" reflectance="0.2" texture="texplane" texrepeat="4 4" texuniform="true"/>
+        
+        <texture name="textable" builtin="flat" height="512" width="512" rgb1="0.85 0.82 0.78" rgb2="0.85 0.82 0.78"/>
+        <material name="table_ceramic" reflectance="0.1" shininess="0.2" specular="0.2" texture="textable"/>
+        <material name="table_legs_metal" reflectance="0.8" shininess="0.8" rgba="0.75 0.75 0.78 1"/>
+        
+        <material name="chair_wood" rgba="0.45 0.3 0.15 1"/>
+
+        <mesh name="milk_mesh" file="objects/meshes/milk.stl"/>
+        <mesh name="can_mesh" file="objects/meshes/can.stl"/>
+        <mesh name="bread_mesh" file="objects/meshes/bread.stl"/>
+        <mesh name="lemon_mesh" file="objects/meshes/lemon.stl"/>
+
+        <material name="milk_mat" rgba="0.95 0.95 0.95 1" shininess="0.5" reflectance="0.1"/>
+        <material name="can_mat" rgba="0.8 0.2 0.2 1" shininess="0.8" reflectance="0.3"/>
+        <material name="bread_mat" rgba="0.9 0.7 0.4 1" shininess="0.0"/>
+        <material name="lemon_mat" rgba="0.9 0.9 0.2 1" shininess="0.2"/>
+    </asset>
+
+    <worldbody>
+        <light pos="0 0 4" dir="0 0 -1" diffuse="0.9 0.9 0.9" specular="0.3 0.3 0.3"/>
+
+        <geom name="floor" class="scene_collision" type="plane" size="6 6 0.1" material="matplane" friction="1.0 0.02 0.002"/>
+
+        <geom name="wall_n" type="box" pos="0 6 1.2" size="6 0.08 1.2" rgba="0.8 0.8 0.85 1"/>
+        <geom name="wall_s" type="box" pos="0 -6 1.2" size="6 0.08 1.2" rgba="0.8 0.8 0.85 1"/>
+        <geom name="wall_e" type="box" pos="6 0 1.2" size="0.08 6 1.2" rgba="0.8 0.8 0.85 1"/>
+        <geom name="wall_w" type="box" pos="-6 0 1.2" size="0.08 6 1.2" rgba="0.8 0.8 0.85 1"/>
+
+        <body name="table1" pos="0 -2.1 0.4">
+            <geom
+                class="scene_collision"
+                name="table1_top"
+                pos="0 0 0.32"
+                size="0.4 0.4 0.02"
+                type="box"
+                material="table_ceramic"
+                condim="6"
+                friction="1.0 0.30 0.08"
+                solref="0.006 1"
+                solimp="0.97 0.995 0.001"
+            />
+            <geom
+                class="scene_rigidcol"
+                name="table1_under_blocker"
+                type="box"
+                pos="0 0 0.16"
+                size="0.34 0.34 0.14"
+                rgba="0 0 0 0"
+                friction="1.0 0.02 0.002"
+                solref="0.006 1"
+                solimp="0.97 0.995 0.001"
+            />
+            <geom
+                name="table1_approach_shield"
+                type="box"
+                pos="0 0 0.346"
+                size="0.39 0.39 0.006"
+                rgba="0 0 0 0"
+                contype="16"
+                conaffinity="0"
+                solref="0.010 1"
+                solimp="0.96 0.995 0.002"
+            />
+            <geom
+                name="table1_edge_shield"
+                type="box"
+                pos="0 0.402 0.265"
+                size="0.392 0.010 0.085"
+                rgba="0 0 0 0"
+                contype="16"
+                conaffinity="0"
+                solref="0.010 1"
+                solimp="0.96 0.995 0.002"
+            />
+            <geom class="scene_rigidcol" name="table1_leg1" pos="-0.35 -0.35 -0.05" size="0.04 0.35" type="cylinder" material="table_legs_metal"/>
+            <geom class="scene_rigidcol" name="table1_leg2" pos="0.35 -0.35 -0.05" size="0.04 0.35" type="cylinder" material="table_legs_metal"/>
+            <geom class="scene_rigidcol" name="table1_leg3" pos="-0.35 0.35 -0.05" size="0.04 0.35" type="cylinder" material="table_legs_metal"/>
+            <geom class="scene_rigidcol" name="table1_leg4" pos="0.35 0.35 -0.05" size="0.04 0.35" type="cylinder" material="table_legs_metal"/>
+        </body>
+
+        <body name="table2" pos="0 2.1 0.4">
+            <geom
+                class="scene_collision"
+                name="table2_top"
+                pos="0 0 0.32"
+                size="0.4 0.4 0.02"
+                type="box"
+                material="table_ceramic"
+                condim="6"
+                friction="1.0 0.30 0.08"
+                solref="0.006 1"
+                solimp="0.97 0.995 0.001"
+            />
+            <geom
+                class="scene_rigidcol"
+                name="table2_under_blocker"
+                type="box"
+                pos="0 0 0.16"
+                size="0.34 0.34 0.14"
+                rgba="0 0 0 0"
+                friction="1.0 0.02 0.002"
+                solref="0.006 1"
+                solimp="0.97 0.995 0.001"
+            />
+            <geom
+                name="table2_approach_shield"
+                type="box"
+                pos="0 0 0.346"
+                size="0.39 0.39 0.006"
+                rgba="0 0 0 0"
+                contype="16"
+                conaffinity="0"
+                solref="0.010 1"
+                solimp="0.96 0.995 0.002"
+            />
+            <geom
+                name="table2_edge_shield"
+                type="box"
+                pos="0 -0.402 0.265"
+                size="0.392 0.010 0.085"
+                rgba="0 0 0 0"
+                contype="16"
+                conaffinity="0"
+                solref="0.010 1"
+                solimp="0.96 0.995 0.002"
+            />
+            <geom class="scene_rigidcol" name="table2_leg1" pos="-0.35 -0.35 -0.05" size="0.04 0.35" type="cylinder" material="table_legs_metal"/>
+            <geom class="scene_rigidcol" name="table2_leg2" pos="0.35 -0.35 -0.05" size="0.04 0.35" type="cylinder" material="table_legs_metal"/>
+            <geom class="scene_rigidcol" name="table2_leg3" pos="-0.35 0.35 -0.05" size="0.04 0.35" type="cylinder" material="table_legs_metal"/>
+            <geom class="scene_rigidcol" name="table2_leg4" pos="0.35 0.35 -0.05" size="0.04 0.35" type="cylinder" material="table_legs_metal"/>
+        </body>
+
+        <body name="chair1" pos="-1.4 -2.1 0.1">
+            <geom class="scene_rigidcol" name="chair1_seat" type="box" size="0.2 0.2 0.01" pos="0 0 0.09" material="chair_wood"/>
+            <geom class="scene_rigidcol" name="chair1_leg1" type="cylinder" size="0.02 0.09" pos="-0.15 -0.15 -0.01" material="table_legs_metal"/>
+            <geom class="scene_rigidcol" name="chair1_leg2" type="cylinder" size="0.02 0.09" pos="0.15 -0.15 -0.01" material="table_legs_metal"/>
+            <geom class="scene_rigidcol" name="chair1_leg3" type="cylinder" size="0.02 0.09" pos="-0.15 0.15 -0.01" material="table_legs_metal"/>
+            <geom class="scene_rigidcol" name="chair1_leg4" type="cylinder" size="0.02 0.09" pos="0.15 0.15 -0.01" material="table_legs_metal"/>
+        </body>
+        
+        <body name="chair2" pos="-1.4 2.1 0.1">
+            <geom class="scene_rigidcol" name="chair2_seat" type="box" size="0.2 0.2 0.01" pos="0 0 0.09" material="chair_wood"/>
+            <geom class="scene_rigidcol" name="chair2_leg1" type="cylinder" size="0.02 0.09" pos="-0.15 -0.15 -0.01" material="table_legs_metal"/>
+            <geom class="scene_rigidcol" name="chair2_leg2" type="cylinder" size="0.02 0.09" pos="0.15 -0.15 -0.01" material="table_legs_metal"/>
+            <geom class="scene_rigidcol" name="chair2_leg3" type="cylinder" size="0.02 0.09" pos="-0.15 0.15 -0.01" material="table_legs_metal"/>
+            <geom class="scene_rigidcol" name="chair2_leg4" type="cylinder" size="0.02 0.09" pos="0.15 0.15 -0.01" material="table_legs_metal"/>
+        </body>
+
+        <body name="can" pos="-0.06 -1.84 0.80">
+            <joint type="free" name="obj1_joint" damping="0.70"/>
+            <geom
+                class="scene_objectcol"
+                name="can_collision"
+                type="cylinder"
+                size="0.025 0.040"
+                pos="0 0 -0.020"
+                mass="0.06"
+                friction="0.95 0.30 0.10"
+                condim="4"
+                solref="0.004 1"
+                solimp="0.97 0.997 0.0008"
+                group="1"
+                rgba="0 0 0 0"
+            />
+            <geom type="mesh" mesh="can_mesh" pos="0 0 -0.0197" material="can_mat" contype="0" conaffinity="0" group="0"/>
+        </body>
+
+        <body name="milk" pos="0.10 -2.12 0.835">
+            <joint type="free" name="obj2_joint" damping="0.90"/>
+            <geom
+                class="scene_objectcol"
+                name="milk_collision"
+                type="box"
+                size="0.030 0.030 0.095"
+                mass="0.35"
+                friction="1.00 0.30 0.08"
+                condim="4"
+                solref="0.0045 1"
+                solimp="0.97 0.997 0.0008"
+                group="1"
+                rgba="0 0 0 0"
+            />
+            <geom type="mesh" mesh="milk_mesh" pos="0 0 -0.0272" material="milk_mat" contype="0" conaffinity="0" group="0"/>
+        </body>
+
+        <body name="bread" pos="0.12 1.92 0.77">
+            <joint type="free" name="obj3_joint" damping="0.45"/>
+            <geom
+                class="scene_objectcol"
+                name="bread_collision"
+                type="box"
+                size="0.050 0.040 0.030"
+                mass="0.08"
+                friction="0.90 0.25 0.04"
+                condim="4"
+                solref="0.004 1"
+                solimp="0.97 0.997 0.0008"
+                group="1"
+                rgba="0 0 0 0"
+            />
+            <geom type="mesh" mesh="bread_mesh" pos="0 0 -0.0010" material="bread_mat" contype="0" conaffinity="0" group="0"/>
+        </body>
+
+        <body name="lemon" pos="-0.10 2.08 0.77">
+            <joint type="free" name="obj4_joint" damping="0.40"/>
+            <geom
+                class="scene_objectcol"
+                name="lemon_collision"
+                type="sphere"
+                size="0.030"
+                mass="0.07"
+                friction="1.00 0.30 0.08"
+                condim="6"
+                solref="0.004 1"
+                solimp="0.97 0.997 0.0008"
+                group="1"
+                rgba="0 0 0 0"
+            />
+            <geom type="mesh" mesh="lemon_mesh" pos="0 0 -0.0101" material="lemon_mat" contype="0" conaffinity="0" group="0"/>
+        </body>
+
+        <site name="marker_origin" pos="0 0 0.02" size="0.04" rgba="1 0 0 0.8"/>
+        <camera name="overview" pos="0 -5.6 3.2" xyaxes="1 0 0 0 0.53 0.85"/>
+    </worldbody>
+
+</mujocoinclude>

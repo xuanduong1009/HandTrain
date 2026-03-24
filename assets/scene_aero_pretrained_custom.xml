@@ -1,0 +1,155 @@
+<mujoco model="g1_aero_pretrained_custom_env">
+  <compiler angle="radian" meshdir=".." texturedir="textures"/>
+  <size memory="96M"/>
+  <visual>
+    <global offwidth="1600" offheight="1200"/>
+  </visual>
+
+  <option
+    gravity="0 0 -9.81"
+    timestep="0.0012"
+    integrator="implicitfast"
+    solver="Newton"
+    cone="elliptic"
+    jacobian="auto"
+    impratio="10"
+    iterations="160"
+    tolerance="1e-10"
+    ls_iterations="80"
+    noslip_iterations="6"
+    noslip_tolerance="1e-8"
+    ccd_iterations="120"
+    ccd_tolerance="1e-8"
+  >
+    <flag eulerdamp="disable" multiccd="enable" nativeccd="enable"/>
+  </option>
+
+  <default>
+    <default class="scene_visual">
+      <geom contype="0" conaffinity="0" group="1"/>
+    </default>
+    <default class="scene_collision">
+      <geom condim="4" friction="0.9 0.02 0.002" solref="0.004 1" solimp="0.95 0.99 0.001" margin="0.0015" gap="0.0002"/>
+      <default class="scene_rigidcol">
+        <geom condim="3" friction="0.8 0.01 0.001" solref="0.005 1" solimp="0.95 0.99 0.0012" margin="0.0015" gap="0.0003"/>
+      </default>
+      <default class="scene_fingerpad">
+        <geom condim="4" friction="1.5 0.03 0.004" solref="0.003 1" solimp="0.97 0.995 0.0005" margin="0.0012" gap="0.0002"/>
+      </default>
+      <default class="scene_objectcol">
+        <geom condim="4" friction="1.2 0.03 0.003" solref="0.0035 1" solimp="0.96 0.995 0.0008" margin="0.0012" gap="0.0002"/>
+      </default>
+    </default>
+  </default>
+
+  <include file="unitree_g1/g1_final_fixed.xml"/>
+  <include file="custom_env.xml"/>
+
+  <contact>
+    <pair name="left_foot1_floor" geom1="left_foot1_collision" geom2="floor" solref="0.008 1" friction="1 1" condim="3"/>
+    <pair name="left_foot2_floor" geom1="left_foot2_collision" geom2="floor" solref="0.008 1" friction="1 1" condim="3"/>
+    <pair name="left_foot3_floor" geom1="left_foot3_collision" geom2="floor" solref="0.008 1" friction="1 1" condim="3"/>
+    <pair name="right_foot1_floor" geom1="right_foot1_collision" geom2="floor" solref="0.008 1" friction="1 1" condim="3"/>
+    <pair name="right_foot2_floor" geom1="right_foot2_collision" geom2="floor" solref="0.008 1" friction="1 1" condim="3"/>
+    <pair name="right_foot3_floor" geom1="right_foot3_collision" geom2="floor" solref="0.008 1" friction="1 1" condim="3"/>
+
+    <pair name="left_foot_right_foot" geom1="left_foot_box_collision" geom2="right_foot_box_collision" condim="1"/>
+    <pair name="left_foot_right_shin" geom1="left_foot_box_collision" geom2="right_shin_collision" condim="1"/>
+    <pair name="right_foot_left_shin" geom1="right_foot_box_collision" geom2="left_shin_collision" condim="1"/>
+
+    <pair name="left_shin_right_shin" geom1="left_shin_collision" geom2="right_shin_collision" condim="1"/>
+    <pair name="torso_left_shoulder" geom1="torso_collision" geom2="left_shoulder_yaw_collision" condim="1"/>
+    <pair name="torso_right_shoulder" geom1="torso_collision" geom2="right_shoulder_yaw_collision" condim="1"/>
+    <pair name="torso_left_elbow" geom1="torso_collision" geom2="left_elbow_yaw_collision" condim="1"/>
+    <pair name="torso_right_elbow" geom1="torso_collision" geom2="right_elbow_yaw_collision" condim="1"/>
+    <pair name="torso_left_wrist" geom1="torso_collision" geom2="left_wrist_collision" condim="1"/>
+    <pair name="torso_right_wrist" geom1="torso_collision" geom2="right_wrist_collision" condim="1"/>
+
+    <pair name="left_shoulder_floor" geom1="left_shoulder_yaw_collision" geom2="floor" condim="3"/>
+    <pair name="right_shoulder_floor" geom1="right_shoulder_yaw_collision" geom2="floor" condim="3"/>
+    <pair name="left_elbow_floor" geom1="left_elbow_yaw_collision" geom2="floor" condim="3"/>
+    <pair name="right_elbow_floor" geom1="right_elbow_yaw_collision" geom2="floor" condim="3"/>
+    <pair name="left_wrist_floor" geom1="left_wrist_collision" geom2="floor" condim="3"/>
+    <pair name="right_wrist_floor" geom1="right_wrist_collision" geom2="floor" condim="3"/>
+    <pair name="left_hip_floor" geom1="left_hip_collision" geom2="floor" condim="3"/>
+    <pair name="right_hip_floor" geom1="right_hip_collision" geom2="floor" condim="3"/>
+    <pair name="left_thigh_floor" geom1="left_thigh_collision" geom2="floor" condim="3"/>
+    <pair name="right_thigh_floor" geom1="right_thigh_collision" geom2="floor" condim="3"/>
+    <pair name="left_shin_floor" geom1="left_shin_collision" geom2="floor" condim="3"/>
+    <pair name="right_shin_floor" geom1="right_shin_collision" geom2="floor" condim="3"/>
+    <pair name="pelvis_floor" geom1="pelvis_collision" geom2="floor" condim="3"/>
+    <pair name="torso_floor" geom1="torso_collision" geom2="floor" condim="3"/>
+    <pair name="head_floor" geom1="head_collision" geom2="floor" condim="3"/>
+
+    <pair name="left_thigh_right_thigh" geom1="left_thigh_collision" geom2="right_thigh_collision" condim="1"/>
+    <pair name="left_shin_right_thigh" geom1="left_shin_collision" geom2="right_thigh_collision" condim="1"/>
+    <pair name="right_shin_left_thigh" geom1="right_shin_collision" geom2="left_thigh_collision" condim="1"/>
+    <pair name="left_shin_right_hip" geom1="left_shin_collision" geom2="right_hip_collision" condim="1"/>
+    <pair name="right_shin_left_hip" geom1="right_shin_collision" geom2="left_hip_collision" condim="1"/>
+    <pair name="left_hip_right_thigh" geom1="left_hip_collision" geom2="right_thigh_collision" condim="1"/>
+    <pair name="right_hip_left_thigh" geom1="right_hip_collision" geom2="left_thigh_collision" condim="1"/>
+
+    <pair name="r_if_can_contact" geom1="r_if_tip" geom2="can_collision" condim="4" friction="1.6 0.03 0.004" solref="0.0025 1" solimp="0.98 0.997 0.0004" margin="0.0012"/>
+    <pair name="r_mf_can_contact" geom1="r_mf_tip" geom2="can_collision" condim="4" friction="1.6 0.03 0.004" solref="0.0025 1" solimp="0.98 0.997 0.0004" margin="0.0012"/>
+    <pair name="r_rf_can_contact" geom1="r_rf_tip" geom2="can_collision" condim="4" friction="1.6 0.03 0.004" solref="0.0025 1" solimp="0.98 0.997 0.0004" margin="0.0012"/>
+    <pair name="r_pf_can_contact" geom1="r_pf_tip" geom2="can_collision" condim="4" friction="1.6 0.03 0.004" solref="0.0025 1" solimp="0.98 0.997 0.0004" margin="0.0012"/>
+    <pair name="r_th_can_contact" geom1="r_th_tip" geom2="can_collision" condim="4" friction="1.8 0.03 0.005" solref="0.0025 1" solimp="0.98 0.997 0.0004" margin="0.0012"/>
+
+    <pair name="r_if_milk_contact" geom1="r_if_tip" geom2="milk_collision" condim="4" friction="1.6 0.03 0.004" solref="0.0025 1" solimp="0.98 0.997 0.0004" margin="0.0012"/>
+    <pair name="r_mf_milk_contact" geom1="r_mf_tip" geom2="milk_collision" condim="4" friction="1.6 0.03 0.004" solref="0.0025 1" solimp="0.98 0.997 0.0004" margin="0.0012"/>
+    <pair name="r_rf_milk_contact" geom1="r_rf_tip" geom2="milk_collision" condim="4" friction="1.6 0.03 0.004" solref="0.0025 1" solimp="0.98 0.997 0.0004" margin="0.0012"/>
+    <pair name="r_pf_milk_contact" geom1="r_pf_tip" geom2="milk_collision" condim="4" friction="1.6 0.03 0.004" solref="0.0025 1" solimp="0.98 0.997 0.0004" margin="0.0012"/>
+    <pair name="r_th_milk_contact" geom1="r_th_tip" geom2="milk_collision" condim="4" friction="1.8 0.03 0.005" solref="0.0025 1" solimp="0.98 0.997 0.0004" margin="0.0012"/>
+
+    <pair name="r_if_bread_contact" geom1="r_if_tip" geom2="bread_collision" condim="4" friction="1.6 0.03 0.004" solref="0.0025 1" solimp="0.98 0.997 0.0004" margin="0.0012"/>
+    <pair name="r_mf_bread_contact" geom1="r_mf_tip" geom2="bread_collision" condim="4" friction="1.6 0.03 0.004" solref="0.0025 1" solimp="0.98 0.997 0.0004" margin="0.0012"/>
+    <pair name="r_rf_bread_contact" geom1="r_rf_tip" geom2="bread_collision" condim="4" friction="1.6 0.03 0.004" solref="0.0025 1" solimp="0.98 0.997 0.0004" margin="0.0012"/>
+    <pair name="r_pf_bread_contact" geom1="r_pf_tip" geom2="bread_collision" condim="4" friction="1.6 0.03 0.004" solref="0.0025 1" solimp="0.98 0.997 0.0004" margin="0.0012"/>
+    <pair name="r_th_bread_contact" geom1="r_th_tip" geom2="bread_collision" condim="4" friction="1.8 0.03 0.005" solref="0.0025 1" solimp="0.98 0.997 0.0004" margin="0.0012"/>
+
+    <pair name="r_if_lemon_contact" geom1="r_if_tip" geom2="lemon_collision" condim="4" friction="1.6 0.03 0.004" solref="0.0025 1" solimp="0.98 0.997 0.0004" margin="0.0012"/>
+    <pair name="r_mf_lemon_contact" geom1="r_mf_tip" geom2="lemon_collision" condim="4" friction="1.6 0.03 0.004" solref="0.0025 1" solimp="0.98 0.997 0.0004" margin="0.0012"/>
+    <pair name="r_rf_lemon_contact" geom1="r_rf_tip" geom2="lemon_collision" condim="4" friction="1.6 0.03 0.004" solref="0.0025 1" solimp="0.98 0.997 0.0004" margin="0.0012"/>
+    <pair name="r_pf_lemon_contact" geom1="r_pf_tip" geom2="lemon_collision" condim="4" friction="1.6 0.03 0.004" solref="0.0025 1" solimp="0.98 0.997 0.0004" margin="0.0012"/>
+    <pair name="r_th_lemon_contact" geom1="r_th_tip" geom2="lemon_collision" condim="4" friction="1.8 0.03 0.005" solref="0.0025 1" solimp="0.98 0.997 0.0004" margin="0.0012"/>
+  </contact>
+
+  <equality>
+    <weld
+      name="grasp_can_weld"
+      body1="r_palm"
+      body2="can"
+      active="false"
+      solref="0.03 1"
+      solimp="0.92 0.97 0.002"
+      torquescale="0.18"
+    />
+    <weld
+      name="grasp_milk_weld"
+      body1="r_palm"
+      body2="milk"
+      active="false"
+      solref="0.03 1"
+      solimp="0.92 0.97 0.002"
+      torquescale="0.18"
+    />
+    <weld
+      name="grasp_bread_weld"
+      body1="r_palm"
+      body2="bread"
+      active="false"
+      solref="0.03 1"
+      solimp="0.92 0.97 0.002"
+      torquescale="0.18"
+    />
+    <weld
+      name="grasp_lemon_weld"
+      body1="r_palm"
+      body2="lemon"
+      active="false"
+      solref="0.03 1"
+      solimp="0.92 0.97 0.002"
+      torquescale="0.18"
+    />
+  </equality>
+</mujoco>

@@ -1,0 +1,83 @@
+<mujoco model="hand_robot_full">
+    <compiler angle="radian" meshdir="assets" autolimits="true"/>
+
+    <asset>
+        <mesh name="palm_mesh" file="palm.stl"/>
+        <mesh name="link1_mesh" file="link1.stl"/>
+        <mesh name="link2_mesh" file="link2.stl"/>
+        
+        <material name="grey_metal" rgba="0.5 0.5 0.5 1"/>
+        <material name="black_rubber" rgba="0.1 0.1 0.1 1"/>
+    </asset>
+
+    <default>
+        <default class="hand_class">
+            <joint damping="0.5" armature="0.01" frictionloss="0.1" limited="true"/>
+        </default>
+
+        <default class="visual">
+            <geom type="mesh" contype="0" conaffinity="0" group="2" material="grey_metal"/>
+        </default>
+
+        <default class="collision">
+            <geom type="capsule" group="3" density="1000" material="black_rubber"
+                  solimp="0.9 0.95 0.001" 
+                  solref="0.02 1"
+                  condim="3" 
+                  friction="1 0.005 0.0001"/>
+        </default>
+    </default>
+
+    <worldbody>
+        <body name="hand_base" pos="0 0 0" childclass="hand_class">
+            <geom class="visual" mesh="palm_mesh"/>
+            <geom class="collision" type="box" size="0.04 0.05 0.01"/>
+
+            <body name="finger1_link1" pos="0.05 0 0.05">
+                <joint name="joint_f1_1" axis="0 1 0" range="0 1.57"/>
+                
+                <geom class="visual" mesh="link1_mesh"/>
+                <geom class="collision" size="0.01 0.04" pos="0 0 0.02"/>
+
+                <body name="finger1_link2" pos="0 0 0.05">
+                    <joint name="joint_f1_2" axis="0 1 0" range="0 1.57"/>
+                    
+                    <geom class="visual" mesh="link2_mesh"/>
+                    <geom class="collision" size="0.009 0.03" pos="0 0 0.015"/>
+
+                    <site name="tip_f1" pos="0 0 0.03" size="0.005" rgba="1 0 0 1"/>
+                </body>
+            </body>
+
+            <body name="finger2_link1" pos="-0.05 0 0.05" euler="0 0 3.14">
+                <joint name="joint_f2_1" axis="0 1 0" range="0 1.57"/>
+                
+                <geom class="visual" mesh="link1_mesh"/>
+                <geom class="collision" size="0.01 0.04" pos="0 0 0.02"/>
+
+                <body name="finger2_link2" pos="0 0 0.05">
+                    <joint name="joint_f2_2" axis="0 1 0" range="0 1.57"/>
+                    
+                    <geom class="visual" mesh="link2_mesh"/>
+                    <geom class="collision" size="0.009 0.03" pos="0 0 0.015"/>
+                    
+                    <site name="tip_f2" pos="0 0 0.03" size="0.005" rgba="1 0 0 1"/>
+                </body>
+            </body>
+        </body>
+    </worldbody>
+
+    <actuator>
+        <position name="act_f1_1" joint="joint_f1_1" kp="20" kv="4" forcerange="-5 5"/>
+        <position name="act_f1_2" joint="joint_f1_2" kp="20" kv="4" forcerange="-5 5"/>
+        <position name="act_f2_1" joint="joint_f2_1" kp="20" kv="4" forcerange="-5 5"/>
+        <position name="act_f2_2" joint="joint_f2_2" kp="20" kv="4" forcerange="-5 5"/>
+    </actuator>
+
+    <sensor>
+        <jointpos name="sens_pos_f1_1" joint="joint_f1_1"/>
+        <jointpos name="sens_pos_f1_2" joint="joint_f1_2"/>
+        <touch name="sens_touch_f1" site="tip_f1"/>
+        <touch name="sens_touch_f2" site="tip_f2"/>
+    </sensor>
+</mujoco>
