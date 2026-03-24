@@ -11,5 +11,9 @@ models/grasp_local/checkpoints/
 .venv/
 datasets/
 outputs/
+!outputs/
+!outputs/grasp_ppo/
+!outputs/grasp_ppo/camera_grasp_strong/
+!outputs/grasp_ppo/camera_grasp_strong/*.pt
 tmp_*/
 *.log
